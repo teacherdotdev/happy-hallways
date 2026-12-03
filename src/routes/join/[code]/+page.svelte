@@ -214,7 +214,8 @@
     createPeer().then((created) => {
       peer = created;
       created.on('open', () => {
-        if (!dialOnOpen) return;
+        // Also after moving to the other matchmaking server to look for the teacher's computer there.
+        if (!dialOnOpen && connection?.open) return;
         dialOnOpen = false;
         dial();
       });
